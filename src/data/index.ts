@@ -5,14 +5,14 @@ import { integritySafetyCombined } from './integritySafety';
 import { parseQuestions } from '../utils/parser';
 import { Question } from '../types';
 
-export const carRegulationsQuestions: Question[] = parseQuestions(carRegulationsRaw, 'choice');
-export const mechChoiceQuestions: Question[] = parseQuestions(mechChoiceCombined, 'choice');
-export const envKnowledgeQuestions: Question[] = parseQuestions(envKnowledgeCombined, 'choice');
-export const integritySafetyQuestions: Question[] = parseQuestions(integritySafetyCombined, 'choice');
+export const carRegulationsQuestions: Question[] = parseQuestions(carRegulationsRaw, 'choice').map(q => ({ ...q, id: `car_${q.id}`, bank: '汽車法規' }));
+export const mechChoiceQuestions: Question[] = parseQuestions(mechChoiceCombined, 'choice').map(q => ({ ...q, id: `mech_${q.id}`, bank: '機械常識(選擇)' }));
+export const envKnowledgeQuestions: Question[] = parseQuestions(envKnowledgeCombined, 'choice').map(q => ({ ...q, id: `env_${q.id}`, bank: '環保常識' }));
+export const integritySafetyQuestions: Question[] = parseQuestions(integritySafetyCombined, 'choice').map(q => ({ ...q, id: `int_${q.id}`, bank: '廉政及職安' }));
 
 export const allQuestions = [
-  ...carRegulationsQuestions.map(q => ({ ...q, bank: '汽車法規' })),
-  ...mechChoiceQuestions.map(q => ({ ...q, bank: '機械常識(選擇)' })),
-  ...envKnowledgeQuestions.map(q => ({ ...q, bank: '環保常識' })),
-  ...integritySafetyQuestions.map(q => ({ ...q, bank: '廉政及職安' })),
+  ...carRegulationsQuestions,
+  ...mechChoiceQuestions,
+  ...envKnowledgeQuestions,
+  ...integritySafetyQuestions,
 ];

@@ -1,0 +1,92 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {userId} (matches auth.uid)
+    // Fields:
+    //   - uid: string (required, immutable) - Firebase Auth UID
+    //   - email: string (required, immutable) - User's email
+    //   - displayName: string (optional) - User's display name
+    //   - isPro: boolean (optional) - Whether the user has an active Pro subscription
+    //   - proUntil: string (optional) - Expiration date of the Pro subscription
+    //   - createdAt: string (optional, immutable) - Creation timestamp
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && request.auth.token.email == "happybacknew33@gmail.com";
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) || request.resource.data.uid == request.auth.uid;
+    }
+
+    function uidNotModified() {
+      return !('uid' in request.resource.data) || request.resource.data.uid == resource.data.uid;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string && (email == "" || email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"));
+    }
+
+    function isValidUser(data) {
+      return hasRequiredFields(['uid', 'email']) &&
+             data.uid is string && data.uid.size() > 0 && data.uid.size() < 100 &&
+             isValidEmail(data.email) &&
+             (!('displayName' in data) || (data.displayName is string && data.displayName.size() < 100)) &&
+             (!('isPro' in data) || data.isPro is bool) &&
+             (!('proUntil' in data) || (data.proUntil is string && data.proUntil.size() < 50)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() < 50)) &&
+             (!('lastPaymentAmount' in data) || data.lastPaymentAmount is number) &&
+             (!('lastPaymentDays' in data) || data.lastPaymentDays is number) &&
+             (!('lastPaymentDate' in data) || (data.lastPaymentDate is string && data.lastPaymentDate.size() < 50));
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      
+      // Users can create their own profile, but cannot set themselves as Pro
+      allow create: if isOwner(userId) && 
+                    isValidUser(request.resource.data) && 
+                    uidUnchanged() &&
+                    (!('isPro' in request.resource.data) || request.resource.data.isPro == false) &&
+                    (!('proUntil' in request.resource.data) || request.resource.data.proUntil == null);
+      
+      // Users can update their own profile, but cannot modify Pro status or immutable fields
+      allow update: if isOwner(userId) && 
+                    isValidUser(request.resource.data) && 
+                    uidNotModified() &&
+                    (!('email' in request.resource.data) || request.resource.data.email == resource.data.email) &&
+                    (!('createdAt' in request.resource.data) || request.resource.data.createdAt == resource.data.createdAt) &&
+                    (!('isPro' in request.resource.data) || request.resource.data.isPro == resource.data.isPro) &&
+                    (!('proUntil' in request.resource.data) || request.resource.data.proUntil == resource.data.proUntil) &&
+                    (!('lastPaymentAmount' in request.resource.data) || request.resource.data.lastPaymentAmount == resource.data.lastPaymentAmount) &&
+                    (!('lastPaymentDays' in request.resource.data) || request.resource.data.lastPaymentDays == resource.data.lastPaymentDays) &&
+                    (!('lastPaymentDate' in request.resource.data) || request.resource.data.lastPaymentDate == resource.data.lastPaymentDate);
+    }
+  }
+}

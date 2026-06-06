@@ -1,1 +1,88 @@
 @import "tailwindcss";
+
+/* 護眼暗夜模式 (True Dark Mode Mapping) */
+html.eye-care-dark {
+  color-scheme: dark;
+  background-color: #121212 !important;
+}
+
+html.eye-care-dark body {
+  background-color: #121212 !important;
+  color: #e5e7eb !important;
+}
+
+/* Backgrounds */
+html.eye-care-dark .bg-white { background-color: #1e1e1e !important; }
+html.eye-care-dark .bg-gray-50 { background-color: #121212 !important; }
+html.eye-care-dark .bg-gray-50\/95 { background-color: rgba(18, 18, 18, 0.95) !important; }
+html.eye-care-dark .bg-gray-100 { background-color: #2d2d2d !important; }
+html.eye-care-dark .bg-gray-200 { background-color: #3d3d3d !important; }
+html.eye-care-dark .bg-gray-800 { background-color: #374151 !important; }
+html.eye-care-dark .bg-gray-900 { background-color: #1f2937 !important; }
+html.eye-care-dark .hover\:bg-gray-50:hover { background-color: #2d2d2d !important; }
+html.eye-care-dark .hover\:bg-gray-100:hover { background-color: #3d3d3d !important; }
+html.eye-care-dark .hover\:bg-gray-800:hover { background-color: #4b5563 !important; }
+
+/* Text */
+html.eye-care-dark .text-gray-900 { color: #f9fafb !important; }
+html.eye-care-dark .text-gray-800 { color: #f3f4f6 !important; }
+html.eye-care-dark .text-gray-700 { color: #e5e7eb !important; }
+html.eye-care-dark .text-gray-600 { color: #9ca3af !important; }
+html.eye-care-dark .text-gray-500 { color: #9ca3af !important; }
+html.eye-care-dark .text-gray-400 { color: #6b7280 !important; }
+
+/* Borders & Shadows */
+html.eye-care-dark .border,
+html.eye-care-dark .border-t,
+html.eye-care-dark .border-b,
+html.eye-care-dark .border-gray-200 { border-color: #374151 !important; }
+html.eye-care-dark .border-gray-100 { border-color: #2d2d2d !important; }
+html.eye-care-dark .border-gray-300 { border-color: #4b5563 !important; }
+html.eye-care-dark .shadow-sm,
+html.eye-care-dark .shadow-md,
+html.eye-care-dark .shadow-lg,
+html.eye-care-dark .shadow-xl { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5) !important; }
+
+/* Blues */
+html.eye-care-dark .bg-blue-50 { background-color: #172554 !important; }
+html.eye-care-dark .bg-blue-100 { background-color: #1e3a8a !important; }
+html.eye-care-dark .bg-blue-500 { background-color: #3b82f6 !important; }
+html.eye-care-dark .bg-blue-600 { background-color: #2563eb !important; }
+html.eye-care-dark .text-blue-500 { color: #60a5fa !important; }
+html.eye-care-dark .text-blue-600 { color: #60a5fa !important; }
+html.eye-care-dark .text-blue-700 { color: #93c5fd !important; }
+html.eye-care-dark .border-blue-200, 
+html.eye-care-dark .border-blue-300 { border-color: #1e40af !important; }
+html.eye-care-dark .border-blue-500 { border-color: #3b82f6 !important; }
+html.eye-care-dark .border-blue-700 { border-color: #1d4ed8 !important; }
+html.eye-care-dark .hover\:bg-blue-50:hover { background-color: #1e3a8a !important; }
+html.eye-care-dark .hover\:border-blue-300:hover { border-color: #3b82f6 !important; }
+html.eye-care-dark .hover\:border-blue-500:hover { border-color: #60a5fa !important; }
+html.eye-care-dark .ring-blue-100 { box-shadow: 0 0 0 4px #1e40af !important; }
+html.eye-care-dark .ring-blue-500 { box-shadow: 0 0 0 2px #3b82f6 !important; }
+
+/* Greens for Success */
+html.eye-care-dark .bg-green-50 { background-color: #064e3b !important; }
+html.eye-care-dark .bg-green-100 { background-color: #065f46 !important; }
+html.eye-care-dark .bg-green-500 { background-color: #10b981 !important; }
+html.eye-care-dark .text-green-600, html.eye-care-dark .text-green-700, html.eye-care-dark .text-green-800 { color: #34d399 !important; }
+html.eye-care-dark .border-green-500 { border-color: #10b981 !important; }
+
+/* Reds for Errors */
+html.eye-care-dark .bg-red-50 { background-color: #450a0a !important; }
+html.eye-care-dark .bg-red-100 { background-color: #7f1d1d !important; }
+html.eye-care-dark .bg-red-500 { background-color: #ef4444 !important; }
+html.eye-care-dark .text-red-500, html.eye-care-dark .text-red-600, html.eye-care-dark .text-red-700, html.eye-care-dark .text-red-800 { color: #f87171 !important; }
+html.eye-care-dark .border-red-500 { border-color: #ef4444 !important; }
+
+/* Yellows / Oranges */
+html.eye-care-dark .bg-yellow-50 { background-color: #451a03 !important; }
+html.eye-care-dark .bg-yellow-100 { background-color: #78350f !important; }
+html.eye-care-dark .text-yellow-600, html.eye-care-dark .text-yellow-700 { color: #fbbf24 !important; }
+html.eye-care-dark .border-yellow-200 { border-color: #78350f !important; }
+
+/* Purples */
+html.eye-care-dark .bg-purple-50 { background-color: #2e1065 !important; }
+html.eye-care-dark .bg-purple-100 { background-color: #4c1d95 !important; }
+html.eye-care-dark .text-purple-600 { color: #a855f7 !important; }
+html.eye-care-dark .hover\:bg-purple-50:hover { background-color: #4c1d95 !important; }

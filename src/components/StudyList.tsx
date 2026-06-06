@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowLeft, Search } from 'lucide-react';
 import { Question } from '../types';
-import { TrafficSign } from './Quiz'; // We'll need to export TrafficSign from Quiz or move it to a shared component
 
 interface StudyListProps {
   questions: Question[];
@@ -60,11 +59,7 @@ export default function StudyList({ questions, onBack, title }: StudyListProps) 
                 <div className="flex flex-col md:flex-row gap-6">
                   {/* Left: Sign/Image */}
                   <div className="flex-shrink-0 flex items-center justify-center bg-gray-50 rounded-lg w-full md:w-48 h-48 border border-gray-100">
-                    {q.signData ? (
-                      <div className="scale-75 transform">
-                        <TrafficSign data={q.signData} />
-                      </div>
-                    ) : q.imageUrl ? (
+                    {q.imageUrl ? (
                       <img src={q.imageUrl} alt={`Question ${q.id}`} className="max-w-full max-h-full object-contain" />
                     ) : (
                       <div className="text-gray-400 text-sm">無圖片</div>
@@ -77,11 +72,9 @@ export default function StudyList({ questions, onBack, title }: StudyListProps) 
                       <span className="px-2 py-1 bg-gray-100 text-gray-600 text-xs font-bold rounded">
                         #{q.id}
                       </span>
-                      {q.category && (
-                        <span className="px-2 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded">
-                          分類 {q.category}
-                        </span>
-                      )}
+                      <span className="px-2 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded">
+                        {(q as any).bank || '題目'}{q.category ? ` (分類 ${q.category})` : ''}
+                      </span>
                     </div>
 
                     <h3 className="text-lg font-bold text-gray-900 mb-4 whitespace-pre-wrap">

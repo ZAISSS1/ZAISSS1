@@ -1,0 +1,28 @@
+import { carRegulationsQuestions, mechChoiceQuestions, envKnowledgeQuestions, integritySafetyQuestions, allQuestions } from './data';
+      else if (bank === 'all') questions = [...allQuestions];
+          questions = allQuestions.filter(q => currentHistory[q.id]?.isEasy && !currentHistory[q.id]?.isBrainless);
+          questions = allQuestions.filter(q => currentHistory[q.id]?.isBrainless);
+    else if (bank === 'all') targetQuestions = [...allQuestions];
+        const allQs = [...allQuestions];
+        const allQs = [...allQuestions];
+        questions = [...allQuestions];
+        const order = getRealTestOrder(allQuestions.map(q => q.id));
+            const allQs = [...allQuestions];
+            const idMap = new Map(allQuestions.map(q => [q.id, q]));
+        questions = allQuestions.filter(q => history[q.id]?.isEasy && !history[q.id]?.isBrainless);
+            const chunkCount = Math.ceil(allQuestions.filter(q => history[q.id]?.isEasy && !history[q.id]?.isBrainless).length / 50);
+        questions = allQuestions.filter(q => history[q.id]?.isBrainless);
+      const order = getRealTestOrder(allQuestions.map(q => q.id));
+      const allQuestionIds = new Set(allQuestions.map(q => q.id));
+      questions = allQuestions.filter(q => currentHistory[q.id]?.isHard);
+      questions = allQuestions.filter(q => currentHistory[q.id]?.incorrect > 0);
+  const easyQuestionsCount = React.useMemo(() => allQuestions.filter(q => currentHistory[q.id]?.isEasy && !currentHistory[q.id]?.isBrainless).length, [currentHistory]);
+  const brainlessQuestionsCount = React.useMemo(() => allQuestions.filter(q => currentHistory[q.id]?.isBrainless).length, [currentHistory]);
+  const nonEasyQuestionsCount = allQuestions.length - easyQuestionsCount - brainlessQuestionsCount;
+    return allQuestions.filter(q => 
+            subtitle={`共${nonEasyQuestionsCount}題 共${Math.ceil(allQuestions.length / 50)}份試卷 每份50題`}
+                                const qList = pendingBank === 'car' ? carRegulationsQuestions : pendingBank === 'mech-choice' ? mechChoiceQuestions : pendingBank === 'env' ? envKnowledgeQuestions : pendingBank === 'integrity' ? integritySafetyQuestions : allQuestions;
+                                            const easyWrongQuestions = allQuestions.filter(q => currentHistory[q.id]?.isEasy && !currentHistory[q.id]?.isBrainless && currentHistory[q.id]?.incorrect > 0);
+                        本測驗包含所有題庫共 {allQuestions.length} 題，旨在模擬真實考試情境，幫助您熟悉混合題型並檢驗學習成效。
+                        const order = getRealTestOrder(allQuestions.map(q => q.id));
+                        const allQuestionIds = new Set(allQuestions.map(q => q.id));
